@@ -123,9 +123,9 @@ are never fetched implicitly: run this once on each machine. If the declared
 build is missing, `./flixw metrics` prints the same pinned command.
 
 ```console
-./flixw plugin install metrics 0.6.0 \
-  https://github.com/wstein/flixw-metrics/releases/download/v0.6.0/plugin.jar \
-  --sha256 ca608b6d6765280a0dd799224ba8a1c0a4fb5bdc7f13b91928133229fc5c385a
+./flixw plugin install metrics 0.7.0 \
+  https://github.com/wstein/flixw-metrics/releases/download/v0.7.0/plugin.jar \
+  --sha256 4a2b8c58799e17d5aaef5dea5ca074010f61ff7bf82ef40a2e2bcdb42174b734
 ```
 
 ```sh
@@ -133,14 +133,10 @@ build is missing, `./flixw metrics` prints the same pinned command.
 ./flixw metrics report --format json --view findings --severity warning
 ```
 
-**Compatibility.** The plugin reads the compiler's internal AST, so each plugin
-release lists the Flix releases it was verified against. Metrics 0.6.0 lists
-Flix up to 0.77.0 and does not support the 0.80.0 compiler this template pins:
-`./flixw metrics` then prints `the pinned compiler has no supported engine API`
-and exits with status 2 without a report. Until a plugin release lists 0.80.0 (see the
-[plugin's Supported compilers table](https://github.com/wstein/flixw-metrics#supported-compilers)),
-the metrics commands below produce no report here; to use them, pin a listed
-compiler with `./flixw pin 0.77.0` (and the matching `flix` floor in `flix.toml`).
+**Compatibility.** The plugin reads the compiler's internal AST. Metrics 0.7.0
+supports the pinned Flix 0.81.0 compiler; check the
+[plugin's Supported compilers table](https://github.com/wstein/flixw-metrics#supported-compilers)
+before changing either pin.
 
 It is third-party, unaffiliated code that runs as you — see
 [flixw-metrics' own Safety section](https://github.com/wstein/flixw-metrics#safety)
@@ -182,7 +178,7 @@ branch — the digest in a re-pinned lock is computed by the runner, and that is
 the thing worth reading before merging.
 
 `.github/workflows/docs.yaml` builds the API documentation with `./flixw doc`
-on pull requests and pushes to `main`. Flix 0.80 generates project documentation
+on pull requests and pushes to `main`. Flix 0.81 generates project documentation
 and linked source pages directly in `build/doc/`. The workflow publishes that
 directory to [GitHub Pages](https://wstein.github.io/flix-template/) on main.
 
@@ -218,13 +214,13 @@ The tasks are not called `format`: `./flixw format` is the Flix compiler's own
 formatter verb, which this project does not use.
 
 The npm lockfile pins Prettier and the prebuilt plugin. The plugin tracks the
-Flix 0.80 grammar, which is also the compiler `flixw` pins here. When updating
+Flix 0.81 grammar, which is also the compiler `flixw` pins here. When updating
 either version, run both the format check and `./flixw test`.
 
 ## After you template this
 
 1. `flix.toml` — set `version`, and `repository` if you publish the package.
-   Flix 0.80 accepts only `version`, `repository` and `flix` in its `[package]`
+   Flix 0.81 accepts only `version`, `repository` and `flix` in its `[package]`
    table, so the project's name, description and authors live in this README
    and in `LICENSE`, not in the manifest.
 2. `LICENSE` — replace the copyright line, or the whole license.
