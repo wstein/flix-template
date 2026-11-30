@@ -2,5 +2,5 @@
 version = "0.1.0"
 # Exactly x.y.z, three integers: "0.80" or a -suffix is rejected. The compiler checks
 # the shape and ignores the value; flixw enforces it as the floor the lock satisfies.
-# Flix 0.80 accepts only version, repository and flix in this table.
-flix    = "0.80.0"
+# Flix 0.81 accepts only version, repository and flix in this table.
+flix    = "0.81.0"

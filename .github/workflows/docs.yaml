@@ -1,6 +1,6 @@
 name: Docs
 
-# Flix 0.80 generates user-project pages and linked source pages in build/doc.
+# Flix 0.81 generates user-project pages and linked source pages in build/doc.
 #
 # The documentation is built on every push to the default branch, which also
 # keeps `doc` itself from breaking unnoticed. Publishing is separate and
