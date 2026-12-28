@@ -4,10 +4,10 @@ wrapperVersion = "0.34.9"
 
 [compiler]
 repo    = "flix/flix"
-version = "0.81.0"
-url     = "https://github.com/flix/flix/releases/download/v0.81.0/flix.jar"
-sha256  = "8adc20d60e2a6227aa167782448032eb17a87b5591af7a40c18f3289732c9b74"
-reported_version = "0.81.0"
+version = "0.82.3"
+url     = "https://github.com/flix/flix/releases/download/v0.82.3/flix.jar"
+sha256  = "bf0073d08f68f28351ffeff6555de54065c6a70b571e7038a82ab4826f16daf2"
+reported_version = "0.82.3"
 
 [plugins.metrics]
 version = "0.7.0"
